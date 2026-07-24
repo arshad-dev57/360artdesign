@@ -6,10 +6,8 @@ const connectDB = require("./config/db");
 
 const app = express();
 
-// Database Connection
 connectDB();
 
-// Middleware
 app.use(cors({
   origin: "*",
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
@@ -38,7 +36,9 @@ app.use("/api/testimonials", testimonialRoutes);
 const settingsRoutes = require("./routes/settingsRoutes");
 app.use("/api/settings", settingsRoutes);
 
-// Test Route
+const shopifyRoutes = require("./routes/shopifyRoutes");
+app.use("/api/shopify", shopifyRoutes);
+
 app.get("/api/test", (req, res) => {
   res.json({
     success: true,
@@ -46,7 +46,6 @@ app.get("/api/test", (req, res) => {
   });
 });
 
-// Root Route
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -54,5 +53,4 @@ app.get("/", (req, res) => {
   });
 });
 
-// Export for Vercel
 module.exports = app;
