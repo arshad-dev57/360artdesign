@@ -21,6 +21,12 @@ const contactSchema = new mongoose.Schema({
     trim: true,
     match: [/^\+?[\d\s-]{10,}$/, 'Please enter a valid phone number']
   },
+  service: {
+    type: String,
+    required: false,
+    trim: true,
+    maxlength: [100, 'Service cannot exceed 100 characters']
+  },
   message: {
     type: String,
     required: false,

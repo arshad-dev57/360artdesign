@@ -5,7 +5,7 @@ const Contact = require('../models/Contact');
 // @access  Public
 exports.submitContactForm = async (req, res) => {
   try {
-    const { fullName, email, phoneNumber, message } = req.body;
+    const { fullName, email, phoneNumber, service, message } = req.body;
 
     // Validation
     if (!fullName || !email || !phoneNumber) {
@@ -20,6 +20,7 @@ exports.submitContactForm = async (req, res) => {
       fullName,
       email,
       phoneNumber,
+      service: service || '',
       message: message || '',
       ipAddress: req.ip || req.connection.remoteAddress,
       userAgent: req.headers['user-agent']
@@ -34,6 +35,7 @@ exports.submitContactForm = async (req, res) => {
         id: contact._id,
         fullName: contact.fullName,
         email: contact.email,
+        service: contact.service,
         submittedAt: contact.submittedAt
       }
     });
